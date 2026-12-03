@@ -1,0 +1,28 @@
+{
+  "status": "github_release_candidate_not_final",
+  "missing_required_items": [
+    {
+      "id": "paired_significance",
+      "paper_claim": "Paired bootstrap significance markers (1000 resamples, p < 0.01)",
+      "expected_location": "src/evaluation/",
+      "status": "not_in_supplied_archive"
+    },
+    {
+      "id": "human_eval_aggregator",
+      "paper_claim": "Aggregate two annotators' labels and adjudication for human-evaluation percentages",
+      "expected_location": "src/analysis/human_eval/",
+      "status": "not_in_supplied_archive"
+    },
+    {
+      "id": "checkpoint_alpha_analysis",
+      "paper_claim": "Alpha sensitivity and checkpoint-selection analysis",
+      "expected_location": "src/analysis/",
+      "status": "not_in_supplied_archive"
+    }
+  ],
+  "author_actions": [
+    "Add the exact final analysis scripts used for the paper.",
+    "Run the shared Qwen3-VL helper on the actual model and CUDA environment.",
+    "Choose and add a public code license."
+  ]
+}

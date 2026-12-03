@@ -1,0 +1,898 @@
+[
+  {
+    "id": "extract_claims_stanza_v5",
+    "category": "preprocess",
+    "source_relative": "code/01_extract_visual_verifiable_claims_stanza_v5.py",
+    "destination": "src/preprocess/01_extract_visual_verifiable_claims_stanza_v5.py",
+    "sha256_source": "56f2894e5caadc2f61758ac58754a5bcb400162654dca5597a4c3a3e2bfc797b",
+    "sha256_release": "56f2894e5caadc2f61758ac58754a5bcb400162654dca5597a4c3a3e2bfc797b",
+    "required": true,
+    "paper_claims": [
+      "four operational claim types",
+      "offline preprocessing"
+    ]
+  },
+  {
+    "id": "high_value_claim_filter",
+    "category": "preprocess",
+    "source_relative": "code/55_adapt_stanza_v5_to_old_highvalue_filter_v1.py",
+    "destination": "src/preprocess/55_adapt_stanza_v5_to_old_highvalue_filter_v1.py",
+    "sha256_source": "617e82f279aafb5d60b2b62894acb6b4f78333a71efb6abcd8ce9ff859f29038",
+    "sha256_release": "617e82f279aafb5d60b2b62894acb6b4f78333a71efb6abcd8ce9ff859f29038",
+    "required": true,
+    "paper_claims": [
+      "claim interface"
+    ]
+  },
+  {
+    "id": "build_text_sft_data",
+    "category": "preprocess",
+    "source_relative": "code/24_build_text_direct_sft_from_m3_manifest_v1.py",
+    "destination": "src/preprocess/24_build_text_direct_sft_from_m3_manifest_v1.py",
+    "sha256_source": "0af5c96f57a1cd34364805b7c3ea64cf02ae6c3813212756fb273a5197e2f1ae",
+    "sha256_release": "0af5c96f57a1cd34364805b7c3ea64cf02ae6c3813212756fb273a5197e2f1ae",
+    "required": true,
+    "paper_claims": [
+      "Text-SFT baseline"
+    ]
+  },
+  {
+    "id": "build_visual_verification_inputs",
+    "category": "preprocess",
+    "source_relative": "code/22_build_selective_stanza_claim_image_eval_v1.py",
+    "destination": "src/preprocess/22_build_selective_stanza_claim_image_eval_v1.py",
+    "sha256_source": "11ed900935c7e93759ed28e1c9f285af60a723c179b02108974e4e40d526c70f",
+    "sha256_release": "11ed900935c7e93759ed28e1c9f285af60a723c179b02108974e4e40d526c70f",
+    "required": true,
+    "paper_claims": [
+      "visual verification"
+    ]
+  },
+  {
+    "id": "build_visual_verification_inputs",
+    "category": "preprocess",
+    "source_relative": "code/26_build_selective_stanza_claim_eval_v2_mixed.py",
+    "destination": "src/preprocess/26_build_selective_stanza_claim_eval_v2_mixed.py",
+    "sha256_source": "1fefab9dd6e4c1a993b7a5876bcb673beef3be9eca9fa96ed3f6e66f7f95a3b4",
+    "sha256_release": "1fefab9dd6e4c1a993b7a5876bcb673beef3be9eca9fa96ed3f6e66f7f95a3b4",
+    "required": true,
+    "paper_claims": [
+      "visual verification"
+    ]
+  },
+  {
+    "id": "verify_visual_claims",
+    "category": "claims",
+    "source_relative": "code/74_verify_visual_claims_qwen3vl_v3_qwen3vl_adapter.py",
+    "destination": "src/claims/74_verify_visual_claims_qwen3vl_v3_qwen3vl_adapter.py",
+    "sha256_source": "aceb539d4828408c914585bfebf13380401dd7cbd4e730e84f175a2e964423c9",
+    "sha256_release": "aceb539d4828408c914585bfebf13380401dd7cbd4e730e84f175a2e964423c9",
+    "required": true,
+    "paper_claims": [
+      "supported-claim filtering"
+    ]
+  },
+  {
+    "id": "verify_visual_claims",
+    "category": "claims",
+    "source_relative": "code/03_verify_visual_claims_qwen3vl_v1.py",
+    "destination": "src/claims/03_verify_visual_claims_qwen3vl_v1.py",
+    "sha256_source": "09639c70e2481eab6e3ed3726cdc14712088ebb4f892d4ec07e016f89b70d9f7",
+    "sha256_release": "09639c70e2481eab6e3ed3726cdc14712088ebb4f892d4ec07e016f89b70d9f7",
+    "required": true,
+    "paper_claims": [
+      "supported-claim filtering"
+    ]
+  },
+  {
+    "id": "verify_visual_claims",
+    "category": "claims",
+    "source_relative": "code/03_verify_visual_claims_qwen3vl_v2_fast.py",
+    "destination": "src/claims/03_verify_visual_claims_qwen3vl_v2_fast.py",
+    "sha256_source": "43d2f2ad37612f5a14f7fb4e2c76b39f836ec52d115b734d3ed7da0ef616ded1",
+    "sha256_release": "43d2f2ad37612f5a14f7fb4e2c76b39f836ec52d115b734d3ed7da0ef616ded1",
+    "required": true,
+    "paper_claims": [
+      "supported-claim filtering"
+    ]
+  },
+  {
+    "id": "score_visual_claims",
+    "category": "claims",
+    "source_relative": "code/23_score_selective_stanza_claim_image_eval_v1.py",
+    "destination": "src/claims/23_score_selective_stanza_claim_image_eval_v1.py",
+    "sha256_source": "a31a21c23cd586cba6ab25129ad496812b50f37e6a0d1c15d925850c472d34ab",
+    "sha256_release": "a31a21c23cd586cba6ab25129ad496812b50f37e6a0d1c15d925850c472d34ab",
+    "required": false,
+    "paper_claims": [
+      "verification quality"
+    ]
+  },
+  {
+    "id": "score_visual_claims",
+    "category": "claims",
+    "source_relative": "code/27_score_selective_claim_eval_v2_with_input.py",
+    "destination": "src/claims/27_score_selective_claim_eval_v2_with_input.py",
+    "sha256_source": "59e110803681df6708dcbfbfc8d8485d986682eec41063c6a6b794c9ba0f9ae8",
+    "sha256_release": "59e110803681df6708dcbfbfc8d8485d986682eec41063c6a6b794c9ba0f9ae8",
+    "required": false,
+    "paper_claims": [
+      "verification quality"
+    ]
+  },
+  {
+    "id": "build_counterfactual_pairs",
+    "category": "claims",
+    "source_relative": "code/13_build_high_precision_false_claim_pairs_v7_template_expand.py",
+    "destination": "src/claims/13_build_high_precision_false_claim_pairs_v7_template_expand.py",
+    "sha256_source": "3ca5aeff6f4d5305d75b6ccd03236950d86f049cdad301bd6be6664c03156513",
+    "sha256_release": "3ca5aeff6f4d5305d75b6ccd03236950d86f049cdad301bd6be6664c03156513",
+    "required": true,
+    "paper_claims": [
+      "counterfactual training",
+      "131,605 pairs"
+    ]
+  },
+  {
+    "id": "build_counterfactual_pairs",
+    "category": "claims",
+    "source_relative": "code/13_build_counterfactual_claim_pairs_v4_from_triples_fixed.py",
+    "destination": "src/claims/13_build_counterfactual_claim_pairs_v4_from_triples_fixed.py",
+    "sha256_source": "1f40fd67ccba33358d050753220c03ab54735bcc7b29fb94cadd56850f3eb526",
+    "sha256_release": "1f40fd67ccba33358d050753220c03ab54735bcc7b29fb94cadd56850f3eb526",
+    "required": true,
+    "paper_claims": [
+      "counterfactual training",
+      "131,605 pairs"
+    ]
+  },
+  {
+    "id": "align_m3_targets",
+    "category": "preprocess",
+    "source_relative": "code/33_align_hi_claim_pairs_to_target_train_v2_targetfixed.py",
+    "destination": "src/preprocess/33_align_hi_claim_pairs_to_target_train_v2_targetfixed.py",
+    "sha256_source": "7540217c60514e0c1a31fb846cee8d2f5279fdad3c6e09dafe0816fd5d7963b1",
+    "sha256_release": "7540217c60514e0c1a31fb846cee8d2f5279fdad3c6e09dafe0816fd5d7963b1",
+    "required": true,
+    "paper_claims": [
+      "six M3 directions",
+      "no target leakage"
+    ]
+  },
+  {
+    "id": "align_m3_targets",
+    "category": "preprocess",
+    "source_relative": "code/32_align_hi_claim_pairs_to_tr_v1.py",
+    "destination": "src/preprocess/32_align_hi_claim_pairs_to_tr_v1.py",
+    "sha256_source": "5545300580d3ffa450acff3ee3a089c06cda5553807966400cc262c8c9dbe455",
+    "sha256_release": "5545300580d3ffa450acff3ee3a089c06cda5553807966400cc262c8c9dbe455",
+    "required": true,
+    "paper_claims": [
+      "six M3 directions",
+      "no target leakage"
+    ]
+  },
+  {
+    "id": "align_multi30k_targets",
+    "category": "preprocess",
+    "source_relative": "code/34_align_m30k_canonical_claim_pairs_to_target_train_v1.py",
+    "destination": "src/preprocess/34_align_m30k_canonical_claim_pairs_to_target_train_v1.py",
+    "sha256_source": "11684d6022c5135e5af25167a3dc39a67ba078447e11711129fcb83731ee17fe",
+    "sha256_release": "11684d6022c5135e5af25167a3dc39a67ba078447e11711129fcb83731ee17fe",
+    "required": true,
+    "paper_claims": [
+      "three Multi30K directions"
+    ]
+  },
+  {
+    "id": "normalize_vg",
+    "category": "preprocess",
+    "source_relative": "code/64_normalize_wmtvg_target_train_fullimage_v5_audited_missing.py",
+    "destination": "src/preprocess/64_normalize_wmtvg_target_train_fullimage_v5_audited_missing.py",
+    "sha256_source": "b5f421f06defdd291887fa3c06e533a46124eb1c5b00ff9cb588d7cf57314208",
+    "sha256_release": "b5f421f06defdd291887fa3c06e533a46124eb1c5b00ff9cb588d7cf57314208",
+    "required": true,
+    "paper_claims": [
+      "four VG directions"
+    ]
+  },
+  {
+    "id": "align_vg_targets",
+    "category": "preprocess",
+    "source_relative": "code/65_align_wmtvg_canonical_pairs_to_target_v1.py",
+    "destination": "src/preprocess/65_align_wmtvg_canonical_pairs_to_target_v1.py",
+    "sha256_source": "3d280f31fe0f0cbde6f6c85dfdd22a0654c639919a66b36d6c5bd20d1886a17d",
+    "sha256_release": "3d280f31fe0f0cbde6f6c85dfdd22a0654c639919a66b36d6c5bd20d1886a17d",
+    "required": true,
+    "paper_claims": [
+      "four VG directions"
+    ]
+  },
+  {
+    "id": "align_vg_targets",
+    "category": "preprocess",
+    "source_relative": "code/63_enrich_wmtvg_canonical_pairs_alignment_v1.py",
+    "destination": "src/preprocess/63_enrich_wmtvg_canonical_pairs_alignment_v1.py",
+    "sha256_source": "e036df4f58e6887fb123a4fc18273b5b5151a9681ccb20b3a43759bdb17cccce",
+    "sha256_release": "e036df4f58e6887fb123a4fc18273b5b5151a9681ccb20b3a43759bdb17cccce",
+    "required": true,
+    "paper_claims": [
+      "four VG directions"
+    ]
+  },
+  {
+    "id": "build_vg_training_views",
+    "category": "preprocess",
+    "source_relative": "code/68_build_vg_shared_claim_train_views_v1.py",
+    "destination": "src/preprocess/68_build_vg_shared_claim_train_views_v1.py",
+    "sha256_source": "73c7123c229251f02f5cc88b5cf9eebee728c5fc8922a813a9079cbd2bef9e00",
+    "sha256_release": "73c7123c229251f02f5cc88b5cf9eebee728c5fc8922a813a9079cbd2bef9e00",
+    "required": true,
+    "paper_claims": [
+      "joint objectives"
+    ]
+  },
+  {
+    "id": "build_test_inputs",
+    "category": "preprocess",
+    "source_relative": "code/45_build_aligned_test_vcvt_input_from_claims_v1.py",
+    "destination": "src/preprocess/45_build_aligned_test_vcvt_input_from_claims_v1.py",
+    "sha256_source": "11d35f44acde495e7628290bf1d54b9bbceddc869400c79982e992904c2d7812",
+    "sha256_release": "11d35f44acde495e7628290bf1d54b9bbceddc869400c79982e992904c2d7812",
+    "required": true,
+    "paper_claims": [
+      "official test evaluation"
+    ]
+  },
+  {
+    "id": "build_test_inputs",
+    "category": "preprocess",
+    "source_relative": "code/67_build_m3_hi_official_test_vcvt_input_v1.py",
+    "destination": "src/preprocess/67_build_m3_hi_official_test_vcvt_input_v1.py",
+    "sha256_source": "58843b986eb33c0e36588f26ae72c91fa66ec78c56873b8e8769def7521c1f03",
+    "sha256_release": "58843b986eb33c0e36588f26ae72c91fa66ec78c56873b8e8769def7521c1f03",
+    "required": true,
+    "paper_claims": [
+      "official test evaluation"
+    ]
+  },
+  {
+    "id": "build_test_inputs",
+    "category": "preprocess",
+    "source_relative": "code/47_build_test_vcvt_input_shared_hi_image_v1.py",
+    "destination": "src/preprocess/47_build_test_vcvt_input_shared_hi_image_v1.py",
+    "sha256_source": "3e7e1723244830b2b26af1b48095b4554f884eb899c44413d208a5600ffbe3ab",
+    "sha256_release": "3e7e1723244830b2b26af1b48095b4554f884eb899c44413d208a5600ffbe3ab",
+    "required": true,
+    "paper_claims": [
+      "official test evaluation"
+    ]
+  },
+  {
+    "id": "train_vvt_qwen4b",
+    "category": "training",
+    "source_relative": "code/29_train_qwen3vl_lora_vcvt_from_base_v2_multilang_safe.py",
+    "destination": "src/training/29_train_qwen3vl_lora_vcvt_from_base_v2_multilang_safe.py",
+    "sha256_source": "4a96260778bf4f5f2136fe78ed98c29223e1e23d646d05ad71d53be949f4f4fb",
+    "sha256_release": "4049a64ae8bc3ad14d8f8e3818e9587397ae42d0c30b22949e51b7d59fcae808",
+    "required": true,
+    "paper_claims": [
+      "main VVT",
+      "joint losses"
+    ]
+  },
+  {
+    "id": "train_vvt_vg",
+    "category": "training",
+    "source_relative": "code/29_train_qwen3vl_lora_vcvt_from_base_v5_vg_sharedclaim.py",
+    "destination": "src/training/29_train_qwen3vl_lora_vcvt_from_base_v5_vg_sharedclaim.py",
+    "sha256_source": "46dba2a7d5ceac0b3178331843710ce04ef4c29b0fe92ad4c864ddc1c8c1cd1b",
+    "sha256_release": "03663a9dcc22f9deb344ac5d1064b34e20a3eb20620527c27c9538afe5b79ef6",
+    "required": true,
+    "paper_claims": [
+      "VG main results"
+    ]
+  },
+  {
+    "id": "train_text_sft",
+    "category": "training",
+    "source_relative": "code/25_train_qwen3vl_lora_text_direct_sft_v1.py",
+    "destination": "src/training/25_train_qwen3vl_lora_text_direct_sft_v1.py",
+    "sha256_source": "57176b8bfc2d86439530a8ee9f787384e1991d4febfe94c2aa9fb3baf15d4e3c",
+    "sha256_release": "acb39cc62fdfde759ec11d77f61d944ef7d5fbd8d4de8fe68c0179b2689402a6",
+    "required": true,
+    "paper_claims": [
+      "Text-SFT baseline"
+    ]
+  },
+  {
+    "id": "train_image_text_sft",
+    "category": "training",
+    "source_relative": "code/31_train_qwen3vl_lora_image_direct_sft_v1.py",
+    "destination": "src/training/31_train_qwen3vl_lora_image_direct_sft_v1.py",
+    "sha256_source": "0b8fb4c4629fd809b085d8321fe8ce0be89a8a8d873ee96e5c071f4fcfdb9340",
+    "sha256_release": "41632ec77d23cc2ab7c4713e6e036c3c6118ae153a6ae5d0695ff9f8cf9c5512",
+    "required": true,
+    "paper_claims": [
+      "Image-Text-SFT baseline"
+    ]
+  },
+  {
+    "id": "train_image_text_sft",
+    "category": "training",
+    "source_relative": "code/31_train_qwen3vl_lora_image_direct_sft_vg_bn_danda_v1.py",
+    "destination": "src/training/31_train_qwen3vl_lora_image_direct_sft_vg_bn_danda_v1.py",
+    "sha256_source": "2515692f2102becee01d5f369eb828cdeac20de1b10b978e906e1a1ea31f9b6d",
+    "sha256_release": "7d06154bbd1ac19e918ad723adc4019dcce1341018a783cf998e9322e8ba845b",
+    "required": true,
+    "paper_claims": [
+      "Image-Text-SFT baseline"
+    ]
+  },
+  {
+    "id": "ablation_no_verify_loss",
+    "category": "training",
+    "source_relative": "code/29_train_qwen3vl_lora_vcvt_wo_lverify_exact_v1.py",
+    "destination": "src/training/ablations/29_train_qwen3vl_lora_vcvt_wo_lverify_exact_v1.py",
+    "sha256_source": "4680f8656408d2d73bdd1d7c390c9a473ebbc123fc8599e7576f659a6d6050d7",
+    "sha256_release": "d98ce83fd86ed2836a3eb03bb7d173cc01e4ee9ea41d9a7b381995c011701b74",
+    "required": true,
+    "paper_claims": [
+      "w/o L_verify"
+    ]
+  },
+  {
+    "id": "ablation_no_evidence_loss",
+    "category": "training",
+    "source_relative": "code/29_train_qwen3vl_lora_vcvt_wo_evidence_v2_coeffpreserve.py",
+    "destination": "src/training/ablations/29_train_qwen3vl_lora_vcvt_wo_evidence_v2_coeffpreserve.py",
+    "sha256_source": "ad309e0b6b6f7898bf8cbeac00f5ef2e99154c7de357d478eb91ff6794aecc07",
+    "sha256_release": "da1413c72dce9c49cd4bd6f86d9a04baf6b410934dbabe5d98302c13926aae28",
+    "required": true,
+    "paper_claims": [
+      "w/o L_evidence"
+    ]
+  },
+  {
+    "id": "ablation_no_cf_negatives",
+    "category": "training",
+    "source_relative": "code/29_train_qwen3vl_lora_vcvt_wo_cfneg_v1_positiveonly.py",
+    "destination": "src/training/ablations/29_train_qwen3vl_lora_vcvt_wo_cfneg_v1_positiveonly.py",
+    "sha256_source": "c2b85674c1bef9ba10bd0ea386de2f40900ccf1d2f06677758172d98b530a64f",
+    "sha256_release": "1dd60692666dced8e448225e7167fed5bd5bc840601743d4d093f949b285c6cc",
+    "required": true,
+    "paper_claims": [
+      "w/o CF Negatives"
+    ]
+  },
+  {
+    "id": "ablation_no_cf_negatives",
+    "category": "training",
+    "source_relative": "code/29_train_qwen3vl_lora_vcvt_wo_cfneg_v3_positiveonly_fr.py",
+    "destination": "src/training/ablations/29_train_qwen3vl_lora_vcvt_wo_cfneg_v3_positiveonly_fr.py",
+    "sha256_source": "2259105465b7c7e165a9f18b321ac567aac2c9ac4c61ca2c22517ecbd0294a92",
+    "sha256_release": "2c4843467fe2ca74fd5a5ec23167f17f866e155e5fdea3149a0e95ba9527e20a",
+    "required": true,
+    "paper_claims": [
+      "w/o CF Negatives"
+    ]
+  },
+  {
+    "id": "infer_vvt",
+    "category": "inference",
+    "source_relative": "code/30_eval_qwen3vl_vcvt_aligned_dev_v2_stablevision.py",
+    "destination": "src/inference/30_eval_qwen3vl_vcvt_aligned_dev_v2_stablevision.py",
+    "sha256_source": "59e309af3659fbcaa3544e191a9d22b354fa835cc82ea3244ee0bba038ab8a46",
+    "sha256_release": "59e309af3659fbcaa3544e191a9d22b354fa835cc82ea3244ee0bba038ab8a46",
+    "required": true,
+    "paper_claims": [
+      "three-route inference"
+    ]
+  },
+  {
+    "id": "infer_text_sft",
+    "category": "inference",
+    "source_relative": "code/61_eval_qwen3vl_lora_text_sft_official_v1.py",
+    "destination": "src/inference/61_eval_qwen3vl_lora_text_sft_official_v1.py",
+    "sha256_source": "f706282ed00b671183b248a458a336ddc5a6a3c8bb648bac6d1b10e4b407fc4e",
+    "sha256_release": "f706282ed00b671183b248a458a336ddc5a6a3c8bb648bac6d1b10e4b407fc4e",
+    "required": true,
+    "paper_claims": [
+      "Text-SFT results"
+    ]
+  },
+  {
+    "id": "infer_image_text_sft",
+    "category": "inference",
+    "source_relative": "code/42_eval_qwen3vl_lora_image_direct_official_v1.py",
+    "destination": "src/inference/42_eval_qwen3vl_lora_image_direct_official_v1.py",
+    "sha256_source": "12c1e6725525e70027eb692c617e1498f6a8de209c8c909c5e7772c41e1d8df4",
+    "sha256_release": "12c1e6725525e70027eb692c617e1498f6a8de209c8c909c5e7772c41e1d8df4",
+    "required": true,
+    "paper_claims": [
+      "Image-Text-SFT results"
+    ]
+  },
+  {
+    "id": "infer_always_evidence",
+    "category": "inference",
+    "source_relative": "code/61_eval_qwen3vl_vcvt_always_evidence_v1.py",
+    "destination": "src/inference/61_eval_qwen3vl_vcvt_always_evidence_v1.py",
+    "sha256_source": "a8b6853c1c2c36daf9803a790c1ccc9562781cfcff1c0a833dd2df98a979e4b8",
+    "sha256_release": "a8b6853c1c2c36daf9803a790c1ccc9562781cfcff1c0a833dd2df98a979e4b8",
+    "required": true,
+    "paper_claims": [
+      "w/o Verification",
+      "w/o Selective Gate"
+    ]
+  },
+  {
+    "id": "score_m3",
+    "category": "evaluation",
+    "source_relative": "code/57_score_m3_sixlangs_bleu_chrf_comet_local_gpu1_v1.py",
+    "destination": "src/evaluation/57_score_m3_sixlangs_bleu_chrf_comet_local_gpu1_v1.py",
+    "sha256_source": "027cf7bbf92edc10bf9aea6a6d5ce809ae3d7e9e7a4d0995ff8148de1d5ae5dc",
+    "sha256_release": "1d0f53018758c58f507c688865bacab2750037141cde9358fec124b0841ca195",
+    "required": true,
+    "paper_claims": [
+      "M3 main table",
+      "complete chrF++"
+    ]
+  },
+  {
+    "id": "score_m3",
+    "category": "evaluation",
+    "source_relative": "code/56_score_m3_sixlangs_bleu_chrf_comet_gpu1_v1.py",
+    "destination": "src/evaluation/56_score_m3_sixlangs_bleu_chrf_comet_gpu1_v1.py",
+    "sha256_source": "3ac83d7d930f419a83aee64ff9acb07d793a6a4b544485825f938477570a30b1",
+    "sha256_release": "a1344655ebd951545c47fe9631b5f73b042ca2b55f06cf631fdfdcffd9a5c168",
+    "required": true,
+    "paper_claims": [
+      "M3 main table",
+      "complete chrF++"
+    ]
+  },
+  {
+    "id": "score_multi30k",
+    "category": "evaluation",
+    "source_relative": "code/58_score_m30k_three_langs_bleu_chrf_comet_local_gpu1_v1.py",
+    "destination": "src/evaluation/58_score_m30k_three_langs_bleu_chrf_comet_local_gpu1_v1.py",
+    "sha256_source": "b33aac2b60e6739ab34f0ba56fd60bfe73c78199ae5709e25c284876bf0ed28e",
+    "sha256_release": "edcb5189fdc683314ffd8d591d966d9d4c6ec29349db1cf9557aecfdacbc0dcd",
+    "required": true,
+    "paper_claims": [
+      "Multi30K main table",
+      "complete chrF++"
+    ]
+  },
+  {
+    "id": "score_vg",
+    "category": "evaluation",
+    "source_relative": "code/63_score_vg_four_langs_bleu_chrf_comet_local_gpu2_v1.py",
+    "destination": "src/evaluation/63_score_vg_four_langs_bleu_chrf_comet_local_gpu2_v1.py",
+    "sha256_source": "1c496e599ca1f196d71074b14f87e7cc4566d1824fb5a755f3abcd822a7045df",
+    "sha256_release": "44a81465f160b1546ad2797d38c7f1c8300932b263c435499cfd57fc5a76df67",
+    "required": true,
+    "paper_claims": [
+      "VG main table",
+      "complete chrF++"
+    ]
+  },
+  {
+    "id": "build_ccda_pairs",
+    "category": "evaluation",
+    "source_relative": "code/72_build_counterfactual_diagnostic_input_v1.py",
+    "destination": "src/evaluation/ccda/72_build_counterfactual_diagnostic_input_v1.py",
+    "sha256_source": "be770db99a5963ead96ab7269fce2cc3d6d6857e33d8cf3ea8ac23676b50f428",
+    "sha256_release": "be770db99a5963ead96ab7269fce2cc3d6d6857e33d8cf3ea8ac23676b50f428",
+    "required": true,
+    "paper_claims": [
+      "strict CCDA"
+    ]
+  },
+  {
+    "id": "build_ccda_pairs",
+    "category": "evaluation",
+    "source_relative": "code/76_build_m30k_fr_testonly_ccda_pairs_v1.py",
+    "destination": "src/evaluation/ccda/76_build_m30k_fr_testonly_ccda_pairs_v1.py",
+    "sha256_source": "a08efcf50236453749d10db08a6e4a488bf75ab42733541cf0d708a00c6b54eb",
+    "sha256_release": "a08efcf50236453749d10db08a6e4a488bf75ab42733541cf0d708a00c6b54eb",
+    "required": true,
+    "paper_claims": [
+      "strict CCDA"
+    ]
+  },
+  {
+    "id": "build_ccda_pairs",
+    "category": "evaluation",
+    "source_relative": "code/76_build_m30k_fr_testonly_ccda_pairs_v2_signed_confidence.py",
+    "destination": "src/evaluation/ccda/76_build_m30k_fr_testonly_ccda_pairs_v2_signed_confidence.py",
+    "sha256_source": "388f8c77bd3b05fc3f18b394123bcca376a64d04f4cd587b024f284c9de4d98e",
+    "sha256_release": "388f8c77bd3b05fc3f18b394123bcca376a64d04f4cd587b024f284c9de4d98e",
+    "required": true,
+    "paper_claims": [
+      "strict CCDA"
+    ]
+  },
+  {
+    "id": "eval_ccda",
+    "category": "evaluation",
+    "source_relative": "code/75_eval_counterfactual_diagnostics_qwen3vl_v1.py",
+    "destination": "src/evaluation/ccda/75_eval_counterfactual_diagnostics_qwen3vl_v1.py",
+    "sha256_source": "21599b6e0189174771db540f83c586a0ecc3dbdc32dd4225f99392865ab39ce1",
+    "sha256_release": "21599b6e0189174771db540f83c586a0ecc3dbdc32dd4225f99392865ab39ce1",
+    "required": true,
+    "paper_claims": [
+      "pairwise diagnostic",
+      "no-image CCDA"
+    ]
+  },
+  {
+    "id": "score_ccda",
+    "category": "evaluation",
+    "source_relative": "code/73_score_counterfactual_diagnostics_v1.py",
+    "destination": "src/evaluation/ccda/73_score_counterfactual_diagnostics_v1.py",
+    "sha256_source": "aad46b9ea395ae49fcb5ab2ae2a2ba401d27a625b8125f4ffb7a9e42aa1cdf16",
+    "sha256_release": "aad46b9ea395ae49fcb5ab2ae2a2ba401d27a625b8125f4ffb7a9e42aa1cdf16",
+    "required": true,
+    "paper_claims": [
+      "CCDA tables"
+    ]
+  },
+  {
+    "id": "prepare_perturbations_generic",
+    "category": "evaluation",
+    "source_relative": "code/69_prepare_cwz_claim_routed_manifests_v1.py",
+    "destination": "src/evaluation/perturbation/69_prepare_cwz_claim_routed_manifests_v1.py",
+    "sha256_source": "fe53dfa199925d9ea4b7c7874aeb42a0b2ccbde0b311b75ecba5b181bea52ac8",
+    "sha256_release": "fe53dfa199925d9ea4b7c7874aeb42a0b2ccbde0b311b75ecba5b181bea52ac8",
+    "required": true,
+    "paper_claims": [
+      "visual perturbations"
+    ]
+  },
+  {
+    "id": "prepare_perturbations_generic",
+    "category": "evaluation",
+    "source_relative": "code/71_prepare_m30k_fr_cwz_claimrouted_v1.py",
+    "destination": "src/evaluation/perturbation/71_prepare_m30k_fr_cwz_claimrouted_v1.py",
+    "sha256_source": "0c62a269fdc95f0e49bd454c87785ef7917d5dd6e11d96327fb0743dbe064df5",
+    "sha256_release": "0c62a269fdc95f0e49bd454c87785ef7917d5dd6e11d96327fb0743dbe064df5",
+    "required": true,
+    "paper_claims": [
+      "visual perturbations"
+    ]
+  },
+  {
+    "id": "prepare_multi30k_perturbations",
+    "category": "evaluation",
+    "source_relative": "code/87_prepare_m30k_fr_nativeclaim_cwz_v3.py",
+    "destination": "src/evaluation/perturbation/87_prepare_m30k_fr_nativeclaim_cwz_v3.py",
+    "sha256_source": "6e1634c4a6b75e67b6fcdd66a25dd47c36022643d83a7e55a688a7089e2d2b3d",
+    "sha256_release": "6e1634c4a6b75e67b6fcdd66a25dd47c36022643d83a7e55a688a7089e2d2b3d",
+    "required": true,
+    "paper_claims": [
+      "Multi30K perturbation table"
+    ]
+  },
+  {
+    "id": "prepare_multi30k_perturbations",
+    "category": "evaluation",
+    "source_relative": "code/84_prepare_m30k_fr_nativeclaim_cwz_v2.py",
+    "destination": "src/evaluation/perturbation/84_prepare_m30k_fr_nativeclaim_cwz_v2.py",
+    "sha256_source": "da96ce76fa83dee4eca40d5f7f942becdcb593ba3f23e80da48edfda26664a30",
+    "sha256_release": "da96ce76fa83dee4eca40d5f7f942becdcb593ba3f23e80da48edfda26664a30",
+    "required": true,
+    "paper_claims": [
+      "Multi30K perturbation table"
+    ]
+  },
+  {
+    "id": "prepare_m3_perturbations",
+    "category": "evaluation",
+    "source_relative": "code/90_prepare_m3_hi_nativeclaim_cwz_v1.py",
+    "destination": "src/evaluation/perturbation/90_prepare_m3_hi_nativeclaim_cwz_v1.py",
+    "sha256_source": "b61d59c938d768df2bf8bf977fc8afe8b45cae10bc82c3ecd2c83a9aad2028f3",
+    "sha256_release": "b61d59c938d768df2bf8bf977fc8afe8b45cae10bc82c3ecd2c83a9aad2028f3",
+    "required": true,
+    "paper_claims": [
+      "M3 perturbation table"
+    ]
+  },
+  {
+    "id": "prepare_m3_perturbations",
+    "category": "evaluation",
+    "source_relative": "code/93_prepare_m3_hi_image_direct_nativeclaim_cwz_resize448_v1.py",
+    "destination": "src/evaluation/perturbation/93_prepare_m3_hi_image_direct_nativeclaim_cwz_resize448_v1.py",
+    "sha256_source": "ddb460e590a97e76e1f6a5d59c4de6da52c483688bbad4f32a68934e9c644b53",
+    "sha256_release": "ddb460e590a97e76e1f6a5d59c4de6da52c483688bbad4f32a68934e9c644b53",
+    "required": true,
+    "paper_claims": [
+      "M3 perturbation table"
+    ]
+  },
+  {
+    "id": "audit_perturbations",
+    "category": "evaluation",
+    "source_relative": "code/90_audit_visual_perturbation_v3_m3hi_m30kfr_v1.py",
+    "destination": "src/evaluation/perturbation/90_audit_visual_perturbation_v3_m3hi_m30kfr_v1.py",
+    "sha256_source": "82a2abf2554c3ddeec6ddb5bc0b1fcad9d8e567b85e9a95102af8feccfdefbe8",
+    "sha256_release": "82a2abf2554c3ddeec6ddb5bc0b1fcad9d8e567b85e9a95102af8feccfdefbe8",
+    "required": true,
+    "paper_claims": [
+      "perturbation validity"
+    ]
+  },
+  {
+    "id": "score_perturbations",
+    "category": "evaluation",
+    "source_relative": "code/80_score_cwz_triplet_wmt22comet_v1.py",
+    "destination": "src/evaluation/perturbation/80_score_cwz_triplet_wmt22comet_v1.py",
+    "sha256_source": "ca756f11ace3a40a97c35609a348c9851133c4c68985fbe5167b4c925051131d",
+    "sha256_release": "ca756f11ace3a40a97c35609a348c9851133c4c68985fbe5167b4c925051131d",
+    "required": true,
+    "paper_claims": [
+      "Tables 5-6"
+    ]
+  },
+  {
+    "id": "score_perturbations",
+    "category": "evaluation",
+    "source_relative": "code/91_score_nativeclaim_cwz_m3hi_m30kfr_v1.py",
+    "destination": "src/evaluation/perturbation/91_score_nativeclaim_cwz_m3hi_m30kfr_v1.py",
+    "sha256_source": "e15edc1d77ca4d7bedf3fa5a509df64c08f4668706a5cee5131e3678c56229ef",
+    "sha256_release": "b88d712d2a10f2ca0ab3582bd7bf8e302a5c85e6d9d502f6937de92aff0e515d",
+    "required": true,
+    "paper_claims": [
+      "Tables 5-6"
+    ]
+  },
+  {
+    "id": "score_perturbations",
+    "category": "evaluation",
+    "source_relative": "code/92_score_image_text_sft_nativeclaim_cwz_v1.py",
+    "destination": "src/evaluation/perturbation/92_score_image_text_sft_nativeclaim_cwz_v1.py",
+    "sha256_source": "e81ae9a30ada5807e384a8de266cd8357c13fc090b6d02d193a3023d96f0e5ce",
+    "sha256_release": "b474d43e52f5bfde28ffeb57b9cf548070829290db258bddc5fb3e30af3d9ee0",
+    "required": true,
+    "paper_claims": [
+      "Tables 5-6"
+    ]
+  },
+  {
+    "id": "score_perturbations",
+    "category": "evaluation",
+    "source_relative": "code/96_score_m30k_fr_image_text_sft_cwz_v1.py",
+    "destination": "src/evaluation/perturbation/96_score_m30k_fr_image_text_sft_cwz_v1.py",
+    "sha256_source": "1474092f559fb45486c194e7830b9b205a275e401a6536bcf90eeb2f97492d04",
+    "sha256_release": "1474092f559fb45486c194e7830b9b205a275e401a6536bcf90eeb2f97492d04",
+    "required": true,
+    "paper_claims": [
+      "Tables 5-6"
+    ]
+  },
+  {
+    "id": "score_perturbations",
+    "category": "evaluation",
+    "source_relative": "code/98_score_m3_hi_image_direct_sft_cwz_v1.py",
+    "destination": "src/evaluation/perturbation/98_score_m3_hi_image_direct_sft_cwz_v1.py",
+    "sha256_source": "5c002ff30aafa6fee9dab70b233c8fdefe38910c442753ee5d6c34a4b0cbb9d1",
+    "sha256_release": "5c002ff30aafa6fee9dab70b233c8fdefe38910c442753ee5d6c34a4b0cbb9d1",
+    "required": true,
+    "paper_claims": [
+      "Tables 5-6"
+    ]
+  },
+  {
+    "id": "claim_type_analysis",
+    "category": "analysis",
+    "source_relative": "code/113_analyze_vcvt_defined_four_claim_types_v2.py",
+    "destination": "src/analysis/113_analyze_vcvt_defined_four_claim_types_v2.py",
+    "sha256_source": "2b5da79689e93d49618fac67e20d1126509b091c8c4e26b60ce759026c843c32",
+    "sha256_release": "2b5da79689e93d49618fac67e20d1126509b091c8c4e26b60ce759026c843c32",
+    "required": true,
+    "paper_claims": [
+      "claim distribution",
+      "utilization"
+    ]
+  },
+  {
+    "id": "claim_type_analysis",
+    "category": "analysis",
+    "source_relative": "code/109_analyze_vcvt_four_claim_types_official_test_v2.py",
+    "destination": "src/analysis/109_analyze_vcvt_four_claim_types_official_test_v2.py",
+    "sha256_source": "f1c35fc1c4dc8115c3f0df5fd70dc3c085ce3a6d959ef07b7192f3dd94dac944",
+    "sha256_release": "ef721abfeaca9cad975edd8d209295357a0dd1b61b912d41ed64f3e3bdf4cb03",
+    "required": true,
+    "paper_claims": [
+      "claim distribution",
+      "utilization"
+    ]
+  },
+  {
+    "id": "claim_schema_audit",
+    "category": "analysis",
+    "source_relative": "code/108_diagnose_vcvt_claim_schema_v1.py",
+    "destination": "src/analysis/108_diagnose_vcvt_claim_schema_v1.py",
+    "sha256_source": "446547aacf4813c753f034112e6e42aaa61d312aaff1c2991947e4056440915c",
+    "sha256_release": "e013dd45491b8b134c45daa168e69c535d7dd3fcff8fed8f8985f33b3970a5bf",
+    "required": false,
+    "paper_claims": [
+      "Entity audit-only boundary"
+    ]
+  },
+  {
+    "id": "human_eval_sample_builder",
+    "category": "analysis",
+    "source_relative": "code/90_build_three_benchmark_manual_audit_v4_fourtypes.py",
+    "destination": "src/analysis/human_eval/90_build_three_benchmark_manual_audit_v4_fourtypes.py",
+    "sha256_source": "5c76a8a7525991914c169196fb90819a36ca799153a4132f1e414a07582c5edc",
+    "sha256_release": "5c76a8a7525991914c169196fb90819a36ca799153a4132f1e414a07582c5edc",
+    "required": true,
+    "paper_claims": [
+      "300-pair human evaluation"
+    ]
+  },
+  {
+    "id": "human_eval_sheet_builder",
+    "category": "analysis",
+    "source_relative": "code/94_build_counterfactual_manual_audit_xlsx.py",
+    "destination": "src/analysis/human_eval/94_build_counterfactual_manual_audit_xlsx.py",
+    "sha256_source": "50f02f7d131f09c3957442849ffce1e0ca4766745d2dac3a6dccf9cb75af6881",
+    "sha256_release": "50f02f7d131f09c3957442849ffce1e0ca4766745d2dac3a6dccf9cb75af6881",
+    "required": true,
+    "paper_claims": [
+      "two independent annotators"
+    ]
+  },
+  {
+    "id": "human_eval_sheet_builder",
+    "category": "analysis",
+    "source_relative": "code/94_build_counterfactual_audit_xlsx_stdlib.py",
+    "destination": "src/analysis/human_eval/94_build_counterfactual_audit_xlsx_stdlib.py",
+    "sha256_source": "012ddabc393278889893a79802ba20a0f2f8148fbdcbe9a249eeef3054b1fbd3",
+    "sha256_release": "012ddabc393278889893a79802ba20a0f2f8148fbdcbe9a249eeef3054b1fbd3",
+    "required": true,
+    "paper_claims": [
+      "two independent annotators"
+    ]
+  },
+  {
+    "id": "runtime_profiler",
+    "category": "evaluation",
+    "source_relative": "code/102_profile_existing_evaluator_runtime_v1.py",
+    "destination": "src/evaluation/runtime/102_profile_existing_evaluator_runtime_v1.py",
+    "sha256_source": "4d6e0d039d0dbfcad9aa03fb902a1c6443b3d136eb98f388151a1f9d0b170786",
+    "sha256_release": "4d6e0d039d0dbfcad9aa03fb902a1c6443b3d136eb98f388151a1f9d0b170786",
+    "required": true,
+    "paper_claims": [
+      "8.13s",
+      "1.43x",
+      "2.95GB"
+    ]
+  },
+  {
+    "id": "runtime_profiler",
+    "category": "evaluation",
+    "source_relative": "code/110_profile_evaluator_runtime_clean_v1.py",
+    "destination": "src/evaluation/runtime/110_profile_evaluator_runtime_clean_v1.py",
+    "sha256_source": "bde5f1fce31d3a70c34ab8671cd724cec1a22bee383cbb7733f12a3016cc29bb",
+    "sha256_release": "bde5f1fce31d3a70c34ab8671cd724cec1a22bee383cbb7733f12a3016cc29bb",
+    "required": true,
+    "paper_claims": [
+      "8.13s",
+      "1.43x",
+      "2.95GB"
+    ]
+  },
+  {
+    "id": "train_internvl_vvt",
+    "category": "backbone_generalization",
+    "source_relative": "code/121_train_internvl3_8b_vcvt_multilang_v3_noautocast_all.py",
+    "destination": "src/backbones/internvl3/121_train_internvl3_8b_vcvt_multilang_v3_noautocast_all.py",
+    "sha256_source": "8d5fe3f475a461cae5b30fc770c0e951fcf5eb228c4a65f46cb5b66258a41adf",
+    "sha256_release": "8d5fe3f475a461cae5b30fc770c0e951fcf5eb228c4a65f46cb5b66258a41adf",
+    "required": false,
+    "paper_claims": [
+      "InternVL3 generalization"
+    ]
+  },
+  {
+    "id": "train_internvl_vvt",
+    "category": "backbone_generalization",
+    "source_relative": "code/118_train_internvl3_8b_vcvt_multilang_v2_noautocast_lang.py",
+    "destination": "src/backbones/internvl3/118_train_internvl3_8b_vcvt_multilang_v2_noautocast_lang.py",
+    "sha256_source": "c3f45a635e091f80c944e084c7753b8408113f4067e9444db05920f2d44d96a3",
+    "sha256_release": "c3f45a635e091f80c944e084c7753b8408113f4067e9444db05920f2d44d96a3",
+    "required": false,
+    "paper_claims": [
+      "InternVL3 generalization"
+    ]
+  },
+  {
+    "id": "train_internvl_vvt",
+    "category": "backbone_generalization",
+    "source_relative": "code/114_train_internvl3_8b_vcvt_multilang_v1.py",
+    "destination": "src/backbones/internvl3/114_train_internvl3_8b_vcvt_multilang_v1.py",
+    "sha256_source": "48d4041ae897069bcaa3581c965c99160eeb1b3e708450f31833efe92ad3a29b",
+    "sha256_release": "48d4041ae897069bcaa3581c965c99160eeb1b3e708450f31833efe92ad3a29b",
+    "required": false,
+    "paper_claims": [
+      "InternVL3 generalization"
+    ]
+  },
+  {
+    "id": "eval_internvl_vvt",
+    "category": "backbone_generalization",
+    "source_relative": "code/126_eval_internvl3_8b_vcvt_m3_fourlangs_v2_adapterfix.py",
+    "destination": "src/backbones/internvl3/126_eval_internvl3_8b_vcvt_m3_fourlangs_v2_adapterfix.py",
+    "sha256_source": "571fa285d8a83054055cd18a8e3dd170898ce371a597f150e2769e8ed98170d2",
+    "sha256_release": "b5bb6d2dd5a732a7e1abd84b77e314879aeebc4fb925b09ef6da951217f74ecc",
+    "required": false,
+    "paper_claims": [
+      "InternVL3 generalization"
+    ]
+  },
+  {
+    "id": "eval_internvl_vvt",
+    "category": "backbone_generalization",
+    "source_relative": "code/126_eval_internvl3_8b_vcvt_m3_fourlangs_v1.py",
+    "destination": "src/backbones/internvl3/126_eval_internvl3_8b_vcvt_m3_fourlangs_v1.py",
+    "sha256_source": "6de2ed89cab31b1d9b8b6e407696e1d30511db4ea298c7c029fef9bf12a1464f",
+    "sha256_release": "fdeb2926e5c4523a507f54733b1596615677f6c72231158ce7a2d5b0db90c5c2",
+    "required": false,
+    "paper_claims": [
+      "InternVL3 generalization"
+    ]
+  },
+  {
+    "id": "score_qwen8_vvt",
+    "category": "backbone_generalization",
+    "source_relative": "code/135_score_qwen3vl8b_vcvt_m3_explicit_files_bleu_comet_v2.py",
+    "destination": "src/backbones/qwen3vl8b/135_score_qwen3vl8b_vcvt_m3_explicit_files_bleu_comet_v2.py",
+    "sha256_source": "668850f273c8ffa263f2d4d39968095f6745edec28a5adcdf6d6111acfacb875",
+    "sha256_release": "66f2662182290a7fe5d4b9341ec3a8bb04f70471b7dfc57335675c568e29cfbe",
+    "required": false,
+    "paper_claims": [
+      "Qwen3-VL-8B generalization"
+    ]
+  },
+  {
+    "id": "score_qwen8_vvt",
+    "category": "backbone_generalization",
+    "source_relative": "code/133_score_qwen3vl8b_vcvt_m3_split_roots_bleu_comet_v1.py",
+    "destination": "src/backbones/qwen3vl8b/133_score_qwen3vl8b_vcvt_m3_split_roots_bleu_comet_v1.py",
+    "sha256_source": "67fcaa3bb7f66af1c4ee4012d7d691c4efc60611119b82a51a17a460b4b530e0",
+    "sha256_release": "715d1d36d4339365e3829ebac45ebcfac8c3d61650178a077f0ca8872c946ff1",
+    "required": false,
+    "paper_claims": [
+      "Qwen3-VL-8B generalization"
+    ]
+  },
+  {
+    "id": "score_qwen8_vvt",
+    "category": "backbone_generalization",
+    "source_relative": "code/131_score_qwen3vl8b_vcvt_m3_sixlangs_bleu_comet_v1.py",
+    "destination": "src/backbones/qwen3vl8b/131_score_qwen3vl8b_vcvt_m3_sixlangs_bleu_comet_v1.py",
+    "sha256_source": "f3203f4d3197e78f330b83d08b9eaaf670cd7e22ac8a2af96b9ad5e52ccef518",
+    "sha256_release": "03afe8c6372f95b6cac9d17be86b7efffceb5f85d89b3acfffec587c61fdfd33",
+    "required": false,
+    "paper_claims": [
+      "Qwen3-VL-8B generalization"
+    ]
+  },
+  {
+    "id": "shared_training_helper_adapter",
+    "category": "training",
+    "source_relative": "release-added portable adapter; original helper was absent from supplied ZIP",
+    "destination": "src/training/shared_qwen3vl_helpers.py",
+    "sha256_source": null,
+    "sha256_release": "24e6963946713dae76231ddff5275ad1f2e0da1a2a9ab82d9504fd2ce58974c5",
+    "required": true,
+    "paper_claims": [
+      "VVT training",
+      "Image-Text-SFT training",
+      "shared NLL batch construction"
+    ]
+  }
+]

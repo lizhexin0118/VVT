@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+Score Qwen3-VL-8B Full VCVT M3 translations with BLEU and COMET.
+
+This version uses explicit per-language files. It does not infer the language
+from directory names or JSON metadata, because shared roots such as
+qwen3vl8b_vcvt_m3_tr_fr_de_gpu1_v1 contain multiple language names.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import inspect
+import json
+import os
+import time
+from pathlib import Path
+from typing import Any, Iterable
+
+import sacrebleu
+import torch
+from comet import load_from_checkpoint
+
+
+LANGS = ["hi", "tr", "lv", "cs", "de", "fr"]
+
+FILE_CANDIDATES = {
+    "hi": [
+        Path(
+            "/path/to/VVT/outputs/official_test/"
+            "qwen3vl8b_vcvt_hi_a15_lr1e5_ckpt2500_gpu0_v1/pred.jsonl"
+        ),
+        Path(
+            "/path/to/VVT/outputs/official_test/"
+            "qwen3vl8b_vcvt_hi_a15_lr1e5_ckpt2500_gpu0_v1/predictions.jsonl"
+        ),
+    ],
+    "cs": [
+        Path(
+            "/path/to/VVT/outputs/official_test/"
+            "qwen3vl8b_vcvt_cs_a15_lr1e5_ckpt2500_gpu3_v1/pred.jsonl"
+        ),
+        Path(
+            "/path/to/VVT/outputs/official_test/"
+            "qwen3vl8b_vcvt_cs_a15_lr1e5_ckpt2500_gpu3_v1/predictions.jsonl"
+        ),
+    ],
+    "lv": [
+        Path(
+            "/path/to/VVT/outputs/official_test_8b/"
+            "qwen3vl8b_vcvt_m3_lv_a15_lr1e5_ckpt2500_gpu0_v1/pred.jsonl"
+        ),
+        Path(
+            "/path/to/VVT/outputs/official_test_8b/"
+            "qwen3vl8b_vcvt_m3_lv_a15_lr1e5_ckpt2500_gpu0_v1/m3_lv/pred.jsonl"
+        ),
+        Path(
+            "/path/to/VVT/outputs/official_test_8b/"
+            "qwen3vl8b_vcvt_m3_fourlangs_ckpt2500_v1/m3_lv/pred.jsonl"
+        ),
+    ],
+    "tr": [
+        Path(
+            "/path/to/VVT/outputs/official_test_8b/"
+            "qwen3vl8b_vcvt_m3_tr_fr_de_gpu1_v1/m3_tr/pred.jsonl"
+        ),
+        Path(
+            "/path/to/VVT/outputs/official_test_8b/"
+            "qwen3vl8b_vcvt_m3_fourlangs_ckpt2500_v1/m3_tr/pred.jsonl"
+        ),
+    ],
+    "de": [
+        Path(
+            "/path/to/VVT/outputs/official_test_8b/"
+            "qwen3vl8b_vcvt_m3_tr_fr_de_gpu1_v1/m3_de/pred.jsonl"
+        ),
+        Path(
+            "/path/to/VVT/outputs/official_test_8b/"
+            "qwen3vl8b_vcvt_m3_de_fr_ckpt2500_gpu0_v1/m3_de/pred.jsonl"
+        ),
+    ],
+    "fr": [
+        Path(
+            "/path/to/VVT/outputs/official_test_8b/"
+            "qwen3vl8b_vcvt_m3_tr_fr_de_gpu1_v1/m3_fr/pred.jsonl"
+        ),
+        Path(
+            "/path/to/VVT/outputs/official_test_8b/"
+            "qwen3vl8b_vcvt_m3_de_fr_ckpt2500_gpu0_v1/m3_fr/pred.jsonl"
+        ),
+    ],
+}
+
+SRC_KEYS = ["src_text", "source_text", "source", "src", "input_text"]
+PRED_KEYS = [
+    "prediction",
+    "pred",
+    "mt",
+    "hypothesis",
+    "translation",
+    "output_text",
+    "generated_text",
+    "generated_translation",
+]
+REF_KEYS = [
+    "ref_text",
+    "target_text",
+    "reference",
+    "ref",
+    "target",
+    "tgt_text",
+    "tgt",
+]
+
+
+def log(message: str) -> None:
+    print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {message}", flush=True)
+
+
+def first_text(row: dict[str, Any], keys: Iterable[str]) -> str:
+    for key in keys:
+        value = row.get(key)
+        if isinstance(value, str) and value.strip():
+            return " ".join(value.strip().split())
+    return ""
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    with path.open("r", encoding="utf-8") as file:
+        for line_number, line in enumerate(file, 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except Exception as exception:
+                raise RuntimeError(
+                    f"Invalid JSONL: {path}:{line_number}: {exception}"
+                ) from exception
+            if not isinstance(row, dict):
+                raise RuntimeError(
+                    f"JSONL row is not an object: {path}:{line_number}"
+                )
+            rows.append(row)
+    return rows
+
+
+def resolve_file(lang: str, expected_rows: int) -> tuple[Path, list[dict[str, Any]]]:
+    diagnostics: list[str] = []
+
+    for path in FILE_CANDIDATES[lang]:
+        if not path.is_file():
+            diagnostics.append(f"missing: {path}")
+            continue
+
+        rows = read_jsonl(path)
+
+        if expected_rows > 0 and len(rows) != expected_rows:
+            diagnostics.append(
+                f"wrong_rows={len(rows)}: {path}"
+            )
+            continue
+
+        if not rows:
+            diagnostics.append(f"empty: {path}")
+            continue
+
+        first = rows[0]
+        source = first_text(first, SRC_KEYS)
+        prediction = first_text(first, PRED_KEYS)
+        reference = first_text(first, REF_KEYS)
+
+        if not source or not prediction or not reference:
+            diagnostics.append(
+                f"missing_fields: {path}; keys={sorted(first.keys())}"
+            )
+            continue
+
+        return path, rows
+
+    raise RuntimeError(
+        f"Could not resolve complete prediction file for {lang}.\n"
+        + "\n".join(diagnostics)
+    )
+
+
+def parse_rows(
+    rows: list[dict[str, Any]],
+    path: Path,
+) -> tuple[list[str], list[str], list[str]]:
+    sources: list[str] = []
+    predictions: list[str] = []
+    references: list[str] = []
+    problems: list[dict[str, Any]] = []
+
+    for index, row in enumerate(rows):
+        source = first_text(row, SRC_KEYS)
+        prediction = first_text(row, PRED_KEYS)
+        reference = first_text(row, REF_KEYS)
+
+        if not source or not prediction or not reference:
+            problems.append(
+                {
+                    "row_index": index,
+                    "sample_id": row.get("sample_id"),
+                    "missing_source": not bool(source),
+                    "missing_prediction": not bool(prediction),
+                    "missing_reference": not bool(reference),
+                    "keys": sorted(row.keys()),
+                }
+            )
+            if len(problems) >= 20:
+                break
+            continue
+
+        sources.append(source)
+        predictions.append(prediction)
+        references.append(reference)
+
+    if problems:
+        raise RuntimeError(
+            f"Missing fields in {path}:\n"
+            + json.dumps(problems, ensure_ascii=False, indent=2)
+        )
+
+    if len(predictions) != len(rows):
+        raise RuntimeError(
+            f"Parsed-row mismatch for {path}: "
+            f"rows={len(rows)}, parsed={len(predictions)}"
+        )
+
+    return sources, predictions, references
+
+
+def comet_predict(model, data: list[dict[str, str]], batch_size: int):
+    signature = inspect.signature(model.predict)
+    params = signature.parameters
+    kwargs: dict[str, Any] = {"batch_size": batch_size}
+
+    if "num_workers" in params:
+        kwargs["num_workers"] = 0
+    if "progress_bar" in params:
+        kwargs["progress_bar"] = True
+
+    if "gpus" in params:
+        kwargs["gpus"] = 1
+    else:
+        if "accelerator" in params:
+            kwargs["accelerator"] = "gpu"
+        if "devices" in params:
+            kwargs["devices"] = 1
+
+    log(f"[COMET KWARGS] {kwargs}")
+    result = model.predict(data, **kwargs)
+
+    if hasattr(result, "system_score"):
+        return (
+            float(result.system_score),
+            [float(x) for x in getattr(result, "scores", [])],
+        )
+
+    if isinstance(result, dict) and "system_score" in result:
+        return (
+            float(result["system_score"]),
+            [float(x) for x in result.get("scores", [])],
+        )
+
+    if isinstance(result, (tuple, list)) and len(result) >= 2:
+        first, second = result[0], result[1]
+        if isinstance(second, (int, float)):
+            return float(second), [float(x) for x in first]
+        if isinstance(first, (int, float)):
+            return float(first), [float(x) for x in second]
+
+    raise RuntimeError(
+        f"Unsupported COMET result type: {type(result)}"
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output-dir", required=True)
+    parser.add_argument("--comet-checkpoint", required=True)
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--expected-rows", type=int, default=1000)
+    args = parser.parse_args()
+
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    comet_checkpoint = Path(args.comet_checkpoint)
+    if not comet_checkpoint.is_file():
+        raise FileNotFoundError(comet_checkpoint)
+
+    log("=" * 110)
+    log("[METHOD] Qwen3-VL-8B Full VCVT")
+    log("[DATASET] M3-AmbigCaps")
+    log("[LANGS] hi tr lv cs de fr")
+    log(f"[CUDA_VISIBLE_DEVICES] {os.environ.get('CUDA_VISIBLE_DEVICES')}")
+    log("=" * 110)
+
+    parsed: dict[str, dict[str, Any]] = {}
+
+    for lang in LANGS:
+        path, rows = resolve_file(lang, args.expected_rows)
+        sources, predictions, references = parse_rows(rows, path)
+
+        bleu = sacrebleu.corpus_bleu(
+            predictions,
+            [references],
+            tokenize="13a",
+        ).score
+
+        parsed[lang] = {
+            "path": str(path),
+            "rows": len(rows),
+            "sources": sources,
+            "predictions": predictions,
+            "references": references,
+            "BLEU": float(bleu),
+        }
+
+        log(f"[RESOLVED] {lang}: rows={len(rows)} path={path}")
+        log(f"[BLEU] {lang}: {bleu:.6f}")
+
+    log(f"[LOAD COMET] {comet_checkpoint}")
+    comet_model = load_from_checkpoint(str(comet_checkpoint))
+    log("[COMET MODEL READY]")
+
+    summary_rows: list[dict[str, Any]] = []
+
+    for lang in LANGS:
+        item = parsed[lang]
+        data = [
+            {"src": src, "mt": mt, "ref": ref}
+            for src, mt, ref in zip(
+                item["sources"],
+                item["predictions"],
+                item["references"],
+            )
+        ]
+
+        log(f"[COMET START] {lang}: rows={len(data)}")
+        comet_raw, sentence_scores = comet_predict(
+            comet_model,
+            data,
+            args.batch_size,
+        )
+        comet_x100 = comet_raw * 100.0
+        log(
+            f"[COMET DONE] {lang}: "
+            f"raw={comet_raw:.8f}, x100={comet_x100:.4f}"
+        )
+
+        sentence_path = output_dir / f"m3_{lang}_sentence_comet.jsonl"
+        with sentence_path.open("w", encoding="utf-8") as file:
+            for index, (src, mt, ref) in enumerate(
+                zip(
+                    item["sources"],
+                    item["predictions"],
+                    item["references"],
+                )
+            ):
+                file.write(
+                    json.dumps(
+                        {
+                            "row_index": index,
+                            "src": src,
+                            "mt": mt,
+                            "ref": ref,
+                            "comet": (
+                                sentence_scores[index]
+                                if index < len(sentence_scores)
+                                else None
+                            ),
+                        },
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
+
+        metrics = {
+            "language": lang,
+            "rows": item["rows"],
+            "BLEU": item["BLEU"],
+            "COMET_raw": comet_raw,
+            "COMET_x100": comet_x100,
+            "prediction_path": item["path"],
+        }
+        summary_rows.append(metrics)
+
+        with (
+            output_dir / f"m3_{lang}_metrics.json"
+        ).open("w", encoding="utf-8") as file:
+            json.dump(
+                metrics,
+                file,
+                ensure_ascii=False,
+                indent=2,
+            )
+
+    macro_bleu = sum(x["BLEU"] for x in summary_rows) / len(summary_rows)
+    macro_comet = sum(x["COMET_raw"] for x in summary_rows) / len(summary_rows)
+
+    csv_path = output_dir / "m3_sixlangs_bleu_comet.csv"
+    with csv_path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=[
+                "language",
+                "rows",
+                "BLEU",
+                "COMET_raw",
+                "COMET_x100",
+                "prediction_path",
+            ],
+        )
+        writer.writeheader()
+        for row in summary_rows:
+            writer.writerow(row)
+        writer.writerow(
+            {
+                "language": "macro_avg",
+                "rows": sum(x["rows"] for x in summary_rows),
+                "BLEU": macro_bleu,
+                "COMET_raw": macro_comet,
+                "COMET_x100": macro_comet * 100.0,
+                "prediction_path": "",
+            }
+        )
+
+    summary = {
+        "method": "Qwen3-VL-8B Full VCVT",
+        "dataset": "M3-AmbigCaps",
+        "languages": LANGS,
+        "results": summary_rows,
+        "macro_average": {
+            "BLEU": macro_bleu,
+            "COMET_raw": macro_comet,
+            "COMET_x100": macro_comet * 100.0,
+        },
+        "comet_checkpoint": str(comet_checkpoint),
+        "bleu_tokenizer": "13a",
+    }
+
+    json_path = output_dir / "m3_sixlangs_bleu_comet_summary.json"
+    with json_path.open("w", encoding="utf-8") as file:
+        json.dump(summary, file, ensure_ascii=False, indent=2)
+
+    log("=" * 110)
+    log("[FINAL RESULTS]")
+    for row in summary_rows:
+        log(
+            f"{row['language']}: "
+            f"BLEU={row['BLEU']:.4f}, "
+            f"COMET={row['COMET_x100']:.4f}"
+        )
+    log(
+        f"macro_avg: BLEU={macro_bleu:.4f}, "
+        f"COMET={macro_comet * 100.0:.4f}"
+    )
+    log(f"[CSV] {csv_path}")
+    log(f"[JSON] {json_path}")
+    log("=" * 110)
+
+
+if __name__ == "__main__":
+    main()

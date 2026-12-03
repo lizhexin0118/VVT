@@ -1,0 +1,112 @@
+{
+  "method": {
+    "paper_name": "VVT",
+    "legacy_source_alias": "VCVT",
+    "claim_types_used_by_vvt": [
+      "Color",
+      "Quantity",
+      "Action",
+      "Relation"
+    ],
+    "entity_policy": "audit_only_excluded_from_verification_counterfactual_training_routing_and_evidence",
+    "runtime_scope": {
+      "included": [
+        "online claim verification",
+        "routing",
+        "final translation generation"
+      ],
+      "excluded": [
+        "deterministic offline claim extraction"
+      ]
+    }
+  },
+  "training": {
+    "main_backbone": "Qwen3-VL-4B",
+    "generalization_backbones": [
+      "Qwen3-VL-8B",
+      "InternVL3-8B"
+    ],
+    "quantization": "4-bit",
+    "compute_precision": "FP16",
+    "max_training_updates": 2500,
+    "selected_checkpoint": 2500,
+    "evaluation_and_save_interval": 500,
+    "per_device_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "effective_batch_size": 16,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "schedule": "linear decay",
+    "warmup_ratio": 0.0,
+    "max_sequence_length": 768,
+    "max_image_long_edge": 448,
+    "lora_rank": 16,
+    "lora_scaling": 32,
+    "lora_dropout": 0.05,
+    "visual_encoder": "frozen",
+    "seed": 42,
+    "verification_weight_alpha": 0.15,
+    "development_checkpoint_selection_diagnostic_max_updates": 3000,
+    "checkpoint_selection_note": "The reported VVT and matched SFT experiments use 2500 updates. A separate development-only diagnostic extends to 3000 updates; checkpoint-2500 is selected."
+  },
+  "inference": {
+    "translation_max_new_tokens": 128,
+    "verification_max_new_tokens": 32,
+    "decoding": "deterministic",
+    "routes": [
+      "text_translation",
+      "fallback_text_translation",
+      "verified_evidence_translation"
+    ]
+  },
+  "datasets": {
+    "M3-AmbigCaps": {
+      "directions": [
+        "en-hi",
+        "en-tr",
+        "en-lv",
+        "en-cs",
+        "en-de",
+        "en-fr"
+      ],
+      "train": 89601,
+      "dev": 1000,
+      "test": 1000
+    },
+    "Multi30K Task 1": {
+      "directions": [
+        "en-cs",
+        "en-de",
+        "en-fr"
+      ],
+      "train": 29000,
+      "test_split": "test_2016",
+      "test": 1000
+    },
+    "WMT Visual Genome": {
+      "directions": [
+        "en-hi",
+        "en-ml",
+        "en-ha",
+        "en-bn"
+      ],
+      "train": 28930,
+      "dev": 998,
+      "test": 1595,
+      "challenge_split_included": false
+    }
+  },
+  "metrics": {
+    "translation": [
+      "BLEU",
+      "chrF++",
+      "COMET-WMT22-DA x100"
+    ],
+    "ccda": "pairwise order-reversed diagnostic",
+    "significance": {
+      "method": "paired bootstrap resampling",
+      "samples": 1000,
+      "threshold": 0.01
+    }
+  }
+}

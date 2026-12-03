@@ -1,0 +1,737 @@
+{
+  "project": {
+    "paper_name": "Seeing Is Not Always Believing: Verified Selective Visual Conditioning for Multimodal Translation",
+    "paper_method_name": "VVT",
+    "server_method_alias": "VCVT",
+    "default_project_root": "/path/to/VVT",
+    "release_root_name": "VVT-AAAI27",
+    "notes": [
+      "VVT is the paper-facing method name; legacy source files may still use vcvt.",
+      "Do not include full datasets/images, pretrained weights, LoRA checkpoints, prediction dumps, logs, caches, or private server paths.",
+      "This archive is a GitHub release candidate; see docs/RELEASE_AUDIT.md for missing final analysis utilities."
+    ]
+  },
+  "entries": [
+    {
+      "id": "extract_claims_stanza_v5",
+      "category": "preprocess",
+      "destination": "src/preprocess",
+      "required": true,
+      "candidates": [
+        "code/01_extract_visual_verifiable_claims_stanza_v5.py",
+        "code/*extract*visual*claims*stanza*v5*.py",
+        "code/*stanza*claim*v5*.py"
+      ],
+      "purpose": "Deterministic source-grounded claim extraction.",
+      "paper_claims": [
+        "four operational claim types",
+        "offline preprocessing"
+      ],
+      "notes": [
+        "Entity is audit-only and excluded downstream."
+      ]
+    },
+    {
+      "id": "high_value_claim_filter",
+      "category": "preprocess",
+      "destination": "src/preprocess",
+      "required": true,
+      "candidates": [
+        "code/55_adapt_stanza_v5_to_old_highvalue_filter_v1.py"
+      ],
+      "purpose": "High-precision four-type claim filter.",
+      "paper_claims": [
+        "claim interface"
+      ],
+      "notes": []
+    },
+    {
+      "id": "build_text_sft_data",
+      "category": "preprocess",
+      "destination": "src/preprocess",
+      "required": true,
+      "candidates": [
+        "code/24_build_text_direct_sft_from_m3_manifest_v1.py",
+        "code/*build*text*direct*sft*.py"
+      ],
+      "purpose": "Build matched Text-SFT manifests.",
+      "paper_claims": [
+        "Text-SFT baseline"
+      ],
+      "notes": []
+    },
+    {
+      "id": "build_visual_verification_inputs",
+      "category": "preprocess",
+      "destination": "src/preprocess",
+      "required": true,
+      "candidates": [
+        "code/22_build_selective_stanza_claim_image_eval_v1.py",
+        "code/26_build_selective_stanza_claim_eval_v2_mixed.py"
+      ],
+      "purpose": "Build claim-verification inputs.",
+      "paper_claims": [
+        "visual verification"
+      ],
+      "notes": []
+    },
+    {
+      "id": "verify_visual_claims",
+      "category": "claims",
+      "destination": "src/claims",
+      "required": true,
+      "candidates": [
+        "code/74_verify_visual_claims_qwen3vl_v3_qwen3vl_adapter.py",
+        "code/*verify*visual*claims*qwen3vl*.py"
+      ],
+      "purpose": "Single-claim image support verification.",
+      "paper_claims": [
+        "supported-claim filtering"
+      ],
+      "notes": []
+    },
+    {
+      "id": "score_visual_claims",
+      "category": "claims",
+      "destination": "src/claims",
+      "required": false,
+      "candidates": [
+        "code/23_score_selective_stanza_claim_image_eval_v1.py",
+        "code/27_score_selective_claim_eval_v2_with_input.py"
+      ],
+      "purpose": "Verification-output scoring/auditing.",
+      "paper_claims": [
+        "verification quality"
+      ],
+      "notes": []
+    },
+    {
+      "id": "build_counterfactual_pairs",
+      "category": "claims",
+      "destination": "src/claims",
+      "required": true,
+      "candidates": [
+        "code/13_build_high_precision_false_claim_pairs_v7_template_expand.py",
+        "code/13_build_counterfactual_claim_pairs_v4_from_triples_fixed.py"
+      ],
+      "purpose": "High-precision same-image counterfactual pairs.",
+      "paper_claims": [
+        "counterfactual training",
+        "131,605 pairs"
+      ],
+      "notes": []
+    },
+    {
+      "id": "align_m3_targets",
+      "category": "preprocess",
+      "destination": "src/preprocess",
+      "required": true,
+      "candidates": [
+        "code/33_align_hi_claim_pairs_to_target_train_v2_targetfixed.py",
+        "code/32_align_hi_claim_pairs_to_tr_v1.py"
+      ],
+      "purpose": "M3 multilingual target alignment.",
+      "paper_claims": [
+        "six M3 directions",
+        "no target leakage"
+      ],
+      "notes": []
+    },
+    {
+      "id": "align_multi30k_targets",
+      "category": "preprocess",
+      "destination": "src/preprocess",
+      "required": true,
+      "candidates": [
+        "code/34_align_m30k_canonical_claim_pairs_to_target_train_v1.py"
+      ],
+      "purpose": "Multi30K target alignment.",
+      "paper_claims": [
+        "three Multi30K directions"
+      ],
+      "notes": []
+    },
+    {
+      "id": "normalize_vg",
+      "category": "preprocess",
+      "destination": "src/preprocess",
+      "required": true,
+      "candidates": [
+        "code/64_normalize_wmtvg_target_train_fullimage_v5_audited_missing.py"
+      ],
+      "purpose": "WMT-VG full-image normalization.",
+      "paper_claims": [
+        "four VG directions"
+      ],
+      "notes": []
+    },
+    {
+      "id": "align_vg_targets",
+      "category": "preprocess",
+      "destination": "src/preprocess",
+      "required": true,
+      "candidates": [
+        "code/65_align_wmtvg_canonical_pairs_to_target_v1.py",
+        "code/63_enrich_wmtvg_canonical_pairs_alignment_v1.py"
+      ],
+      "purpose": "WMT-VG target alignment.",
+      "paper_claims": [
+        "four VG directions"
+      ],
+      "notes": []
+    },
+    {
+      "id": "build_vg_training_views",
+      "category": "preprocess",
+      "destination": "src/preprocess",
+      "required": true,
+      "candidates": [
+        "code/68_build_vg_shared_claim_train_views_v1.py"
+      ],
+      "purpose": "Build VG source/evidence/verification views.",
+      "paper_claims": [
+        "joint objectives"
+      ],
+      "notes": []
+    },
+    {
+      "id": "build_test_inputs",
+      "category": "preprocess",
+      "destination": "src/preprocess",
+      "required": true,
+      "candidates": [
+        "code/45_build_aligned_test_vcvt_input_from_claims_v1.py",
+        "code/67_build_m3_hi_official_test_vcvt_input_v1.py",
+        "code/47_build_test_vcvt_input_shared_hi_image_v1.py"
+      ],
+      "purpose": "Build official-test VVT manifests.",
+      "paper_claims": [
+        "official test evaluation"
+      ],
+      "notes": []
+    },
+    {
+      "id": "train_vvt_qwen4b",
+      "category": "training",
+      "destination": "src/training",
+      "required": true,
+      "candidates": [
+        "code/29_train_qwen3vl_lora_vcvt_from_base_v2_multilang_safe.py"
+      ],
+      "purpose": "Main Qwen3-VL VVT trainer for M3/Multi30K.",
+      "paper_claims": [
+        "main VVT",
+        "joint losses"
+      ],
+      "notes": []
+    },
+    {
+      "id": "train_vvt_vg",
+      "category": "training",
+      "destination": "src/training",
+      "required": true,
+      "candidates": [
+        "code/29_train_qwen3vl_lora_vcvt_from_base_v5_vg_sharedclaim.py"
+      ],
+      "purpose": "WMT-VG VVT trainer.",
+      "paper_claims": [
+        "VG main results"
+      ],
+      "notes": []
+    },
+    {
+      "id": "train_text_sft",
+      "category": "training",
+      "destination": "src/training",
+      "required": true,
+      "candidates": [
+        "code/25_train_qwen3vl_lora_text_direct_sft_v1.py",
+        "code/*train*qwen3vl*text*direct*sft*.py"
+      ],
+      "purpose": "Matched Text-SFT trainer.",
+      "paper_claims": [
+        "Text-SFT baseline"
+      ],
+      "notes": []
+    },
+    {
+      "id": "train_image_text_sft",
+      "category": "training",
+      "destination": "src/training",
+      "required": true,
+      "candidates": [
+        "code/31_train_qwen3vl_lora_image_direct_sft_v1.py",
+        "code/31_train_qwen3vl_lora_image_direct_sft_vg_bn_danda_v1.py",
+        "code/31_train_qwen3vl_lora_image_direct_sft_vg_ml_danda_v1.py"
+      ],
+      "purpose": "Matched whole-image Image-Text-SFT trainer.",
+      "paper_claims": [
+        "Image-Text-SFT baseline"
+      ],
+      "notes": []
+    },
+    {
+      "id": "ablation_no_verify_loss",
+      "category": "training",
+      "destination": "src/training/ablations",
+      "required": true,
+      "candidates": [
+        "code/29_train_qwen3vl_lora_vcvt_wo_lverify_exact_v1.py"
+      ],
+      "purpose": "Trainer without verification loss.",
+      "paper_claims": [
+        "w/o L_verify"
+      ],
+      "notes": []
+    },
+    {
+      "id": "ablation_no_evidence_loss",
+      "category": "training",
+      "destination": "src/training/ablations",
+      "required": true,
+      "candidates": [
+        "code/29_train_qwen3vl_lora_vcvt_wo_evidence_v2_coeffpreserve.py"
+      ],
+      "purpose": "Trainer without evidence loss.",
+      "paper_claims": [
+        "w/o L_evidence"
+      ],
+      "notes": []
+    },
+    {
+      "id": "ablation_no_cf_negatives",
+      "category": "training",
+      "destination": "src/training/ablations",
+      "required": true,
+      "candidates": [
+        "code/29_train_qwen3vl_lora_vcvt_wo_cfneg_v1_positiveonly.py",
+        "code/29_train_qwen3vl_lora_vcvt_wo_cfneg_v3_positiveonly_fr.py"
+      ],
+      "purpose": "Trainer without counterfactual negatives.",
+      "paper_claims": [
+        "w/o CF Negatives"
+      ],
+      "notes": []
+    },
+    {
+      "id": "infer_vvt",
+      "category": "inference",
+      "destination": "src/inference",
+      "required": true,
+      "candidates": [
+        "code/30_eval_qwen3vl_vcvt_aligned_dev_v2_stablevision.py",
+        "prompts_inference_packet_v2/30_eval_qwen3vl_vcvt_aligned_dev_v2_stablevision.py"
+      ],
+      "purpose": "VVT verification/routing/translation inference.",
+      "paper_claims": [
+        "three-route inference"
+      ],
+      "notes": []
+    },
+    {
+      "id": "infer_text_sft",
+      "category": "inference",
+      "destination": "src/inference",
+      "required": true,
+      "candidates": [
+        "code/61_eval_qwen3vl_lora_text_sft_official_v1.py"
+      ],
+      "purpose": "Official Text-SFT inference.",
+      "paper_claims": [
+        "Text-SFT results"
+      ],
+      "notes": []
+    },
+    {
+      "id": "infer_image_text_sft",
+      "category": "inference",
+      "destination": "src/inference",
+      "required": true,
+      "candidates": [
+        "code/42_eval_qwen3vl_lora_image_direct_official_v1.py",
+        "code/*eval*qwen3vl*lora*image*direct*official*.py"
+      ],
+      "purpose": "Official Image-Text-SFT inference.",
+      "paper_claims": [
+        "Image-Text-SFT results"
+      ],
+      "notes": []
+    },
+    {
+      "id": "infer_always_evidence",
+      "category": "inference",
+      "destination": "src/inference",
+      "required": true,
+      "candidates": [
+        "code/61_eval_qwen3vl_vcvt_always_evidence_v1.py"
+      ],
+      "purpose": "Bypass verification filtering and transfer all extracted claims.",
+      "paper_claims": [
+        "w/o Verification",
+        "w/o Selective Gate"
+      ],
+      "notes": []
+    },
+    {
+      "id": "score_m3",
+      "category": "evaluation",
+      "destination": "src/evaluation",
+      "required": true,
+      "candidates": [
+        "code/57_score_m3_sixlangs_bleu_chrf_comet_local_gpu1_v1.py",
+        "code/56_score_m3_sixlangs_bleu_chrf_comet_gpu1_v1.py"
+      ],
+      "purpose": "M3 BLEU/chrF++/COMET scoring.",
+      "paper_claims": [
+        "M3 main table",
+        "complete chrF++"
+      ],
+      "notes": []
+    },
+    {
+      "id": "score_multi30k",
+      "category": "evaluation",
+      "destination": "src/evaluation",
+      "required": true,
+      "candidates": [
+        "code/58_score_m30k_three_langs_bleu_chrf_comet_local_gpu1_v1.py"
+      ],
+      "purpose": "Multi30K BLEU/chrF++/COMET scoring.",
+      "paper_claims": [
+        "Multi30K main table",
+        "complete chrF++"
+      ],
+      "notes": []
+    },
+    {
+      "id": "score_vg",
+      "category": "evaluation",
+      "destination": "src/evaluation",
+      "required": true,
+      "candidates": [
+        "code/63_score_vg_four_langs_bleu_chrf_comet_local_gpu2_v1.py"
+      ],
+      "purpose": "WMT-VG BLEU/chrF++/COMET scoring.",
+      "paper_claims": [
+        "VG main table",
+        "complete chrF++"
+      ],
+      "notes": []
+    },
+    {
+      "id": "paired_significance",
+      "category": "evaluation",
+      "destination": "src/evaluation",
+      "required": true,
+      "candidates": [
+        "code/*paired*bootstrap*.py",
+        "code/*bootstrap*significance*.py",
+        "code/*significance*bootstrap*.py",
+        "code/*paired*significance*.py"
+      ],
+      "purpose": "Paired bootstrap for dagger markers.",
+      "paper_claims": [
+        "p<0.01 significance"
+      ],
+      "notes": [
+        "Must resolve final script before upload.",
+        "Not included in the anonymous review package; the corresponding protocol and results are documented in the paper and supplementary material.",
+        "Final source file is not present in the supplied archive; add before claiming full reproduction."
+      ]
+    },
+    {
+      "id": "build_ccda_pairs",
+      "category": "evaluation",
+      "destination": "src/evaluation/ccda",
+      "required": true,
+      "candidates": [
+        "code/72_build_counterfactual_diagnostic_input_v1.py",
+        "code/76_build_m30k_fr_testonly_ccda_pairs_v1.py",
+        "code/76_build_m30k_fr_testonly_ccda_pairs_v2_signed_confidence.py"
+      ],
+      "purpose": "Build fixed pairwise CCDA inputs.",
+      "paper_claims": [
+        "strict CCDA"
+      ],
+      "notes": []
+    },
+    {
+      "id": "eval_ccda",
+      "category": "evaluation",
+      "destination": "src/evaluation/ccda",
+      "required": true,
+      "candidates": [
+        "code/75_eval_counterfactual_diagnostics_qwen3vl_v1.py"
+      ],
+      "purpose": "Order-reversed pairwise CCDA inference.",
+      "paper_claims": [
+        "pairwise diagnostic",
+        "no-image CCDA"
+      ],
+      "notes": []
+    },
+    {
+      "id": "score_ccda",
+      "category": "evaluation",
+      "destination": "src/evaluation/ccda",
+      "required": true,
+      "candidates": [
+        "code/73_score_counterfactual_diagnostics_v1.py"
+      ],
+      "purpose": "Strict CCDA scoring.",
+      "paper_claims": [
+        "CCDA tables"
+      ],
+      "notes": []
+    },
+    {
+      "id": "prepare_perturbations_generic",
+      "category": "evaluation",
+      "destination": "src/evaluation/perturbation",
+      "required": true,
+      "candidates": [
+        "code/69_prepare_cwz_claim_routed_manifests_v1.py",
+        "code/71_prepare_m30k_fr_cwz_claimrouted_v1.py"
+      ],
+      "purpose": "Build aligned Correct/Mismatch/Blank manifests.",
+      "paper_claims": [
+        "visual perturbations"
+      ],
+      "notes": []
+    },
+    {
+      "id": "prepare_multi30k_perturbations",
+      "category": "evaluation",
+      "destination": "src/evaluation/perturbation",
+      "required": true,
+      "candidates": [
+        "code/87_prepare_m30k_fr_nativeclaim_cwz_v3.py",
+        "code/84_prepare_m30k_fr_nativeclaim_cwz_v2.py"
+      ],
+      "purpose": "Final Multi30K-Fr perturbation preparation.",
+      "paper_claims": [
+        "Multi30K perturbation table"
+      ],
+      "notes": []
+    },
+    {
+      "id": "prepare_m3_perturbations",
+      "category": "evaluation",
+      "destination": "src/evaluation/perturbation",
+      "required": true,
+      "candidates": [
+        "code/90_prepare_m3_hi_nativeclaim_cwz_v1.py",
+        "code/93_prepare_m3_hi_image_direct_nativeclaim_cwz_resize448_v1.py"
+      ],
+      "purpose": "Final M3-Hi perturbation preparation.",
+      "paper_claims": [
+        "M3 perturbation table"
+      ],
+      "notes": []
+    },
+    {
+      "id": "audit_perturbations",
+      "category": "evaluation",
+      "destination": "src/evaluation/perturbation",
+      "required": true,
+      "candidates": [
+        "code/90_audit_visual_perturbation_v3_m3hi_m30kfr_v1.py"
+      ],
+      "purpose": "Audit sample/image/evidence/prompt alignment.",
+      "paper_claims": [
+        "perturbation validity"
+      ],
+      "notes": []
+    },
+    {
+      "id": "score_perturbations",
+      "category": "evaluation",
+      "destination": "src/evaluation/perturbation",
+      "required": true,
+      "candidates": [
+        "code/80_score_cwz_triplet_wmt22comet_v1.py",
+        "code/91_score_nativeclaim_cwz_m3hi_m30kfr_v1.py",
+        "code/92_score_image_text_sft_nativeclaim_cwz_v1.py",
+        "code/96_score_m30k_fr_image_text_sft_cwz_v1.py",
+        "code/98_score_m3_hi_image_direct_sft_cwz_v1.py"
+      ],
+      "purpose": "Score quality, routes, and output changes under perturbations.",
+      "paper_claims": [
+        "Tables 5-6"
+      ],
+      "notes": []
+    },
+    {
+      "id": "claim_type_analysis",
+      "category": "analysis",
+      "destination": "src/analysis",
+      "required": true,
+      "candidates": [
+        "code/113_analyze_vcvt_defined_four_claim_types_v2.py",
+        "appendix_claim_packet/scripts/113_analyze_vcvt_defined_four_claim_types_v2.py",
+        "code/109_analyze_vcvt_four_claim_types_official_test_v2.py"
+      ],
+      "purpose": "Four-type distribution/utilization analysis.",
+      "paper_claims": [
+        "claim distribution",
+        "utilization"
+      ],
+      "notes": []
+    },
+    {
+      "id": "claim_schema_audit",
+      "category": "analysis",
+      "destination": "src/analysis",
+      "required": false,
+      "candidates": [
+        "code/108_diagnose_vcvt_claim_schema_v1.py"
+      ],
+      "purpose": "Raw claim schema and Entity audit.",
+      "paper_claims": [
+        "Entity audit-only boundary"
+      ],
+      "notes": []
+    },
+    {
+      "id": "human_eval_sample_builder",
+      "category": "analysis",
+      "destination": "src/analysis/human_eval",
+      "required": true,
+      "candidates": [
+        "code/90_build_three_benchmark_manual_audit_v4_fourtypes.py"
+      ],
+      "purpose": "Randomly sample 300 counterfactual pairs across three test sets.",
+      "paper_claims": [
+        "300-pair human evaluation"
+      ],
+      "notes": []
+    },
+    {
+      "id": "human_eval_sheet_builder",
+      "category": "analysis",
+      "destination": "src/analysis/human_eval",
+      "required": true,
+      "candidates": [
+        "code/94_build_counterfactual_manual_audit_xlsx.py",
+        "code/94_build_counterfactual_audit_xlsx_stdlib.py"
+      ],
+      "purpose": "Build anonymous annotation sheets.",
+      "paper_claims": [
+        "two independent annotators"
+      ],
+      "notes": []
+    },
+    {
+      "id": "human_eval_aggregator",
+      "category": "analysis",
+      "destination": "src/analysis/human_eval",
+      "required": true,
+      "candidates": [
+        "code/*human*audit*score*.py",
+        "code/*manual*audit*summary*.py",
+        "code/*adjudicat*.py",
+        "code/*counterfactual*human*eval*.py"
+      ],
+      "purpose": "Aggregate independent labels and adjudication.",
+      "paper_claims": [
+        "human-evaluation percentages"
+      ],
+      "notes": [
+        "Resolve final aggregation script.",
+        "Not included in the anonymous review package; the corresponding protocol and results are documented in the paper and supplementary material.",
+        "Final source file is not present in the supplied archive; add before claiming full reproduction."
+      ]
+    },
+    {
+      "id": "runtime_profiler",
+      "category": "evaluation",
+      "destination": "src/evaluation/runtime",
+      "required": true,
+      "candidates": [
+        "code/*runtime*profile*.py",
+        "code/*profile*runtime*.py",
+        "code/*latency*benchmark*.py",
+        "code/*benchmark*latency*.py",
+        "code/*efficiency*analysis*.py"
+      ],
+      "purpose": "Latency/P95/throughput/memory/stage/verification-call profiling.",
+      "paper_claims": [
+        "8.13s",
+        "1.43x",
+        "2.95GB"
+      ],
+      "notes": [
+        "Exclude offline deterministic claim extraction; include verification, routing, translation."
+      ]
+    },
+    {
+      "id": "checkpoint_alpha_analysis",
+      "category": "analysis",
+      "destination": "src/analysis",
+      "required": true,
+      "candidates": [
+        "code/*checkpoint*selection*.py",
+        "code/*alpha*sensitivity*.py",
+        "code/*verification*weight*.py",
+        "code/*summarize*checkpoint*.py"
+      ],
+      "purpose": "Alpha sensitivity and checkpoint selection.",
+      "paper_claims": [
+        "alpha=0.15",
+        "checkpoint 2500 from 3000-update run"
+      ],
+      "notes": [
+        "Resolve exact final scripts.",
+        "Not included in the anonymous review package; the corresponding protocol and results are documented in the paper and supplementary material.",
+        "Final source file is not present in the supplied archive; add before claiming full reproduction."
+      ]
+    },
+    {
+      "id": "train_internvl_vvt",
+      "category": "backbone_generalization",
+      "destination": "src/backbones/internvl3",
+      "required": false,
+      "candidates": [
+        "code/121_train_internvl3_8b_vcvt_multilang_v3_noautocast_all.py",
+        "code/118_train_internvl3_8b_vcvt_multilang_v2_noautocast_lang.py",
+        "code/114_train_internvl3_8b_vcvt_multilang_v1.py"
+      ],
+      "purpose": "InternVL3-8B VVT training.",
+      "paper_claims": [
+        "InternVL3 generalization"
+      ],
+      "notes": []
+    },
+    {
+      "id": "eval_internvl_vvt",
+      "category": "backbone_generalization",
+      "destination": "src/backbones/internvl3",
+      "required": false,
+      "candidates": [
+        "code/126_eval_internvl3_8b_vcvt_m3_fourlangs_v2_adapterfix.py",
+        "code/126_eval_internvl3_8b_vcvt_m3_fourlangs_v1.py"
+      ],
+      "purpose": "InternVL3-8B VVT evaluation.",
+      "paper_claims": [
+        "InternVL3 generalization"
+      ],
+      "notes": []
+    },
+    {
+      "id": "score_qwen8_vvt",
+      "category": "backbone_generalization",
+      "destination": "src/backbones/qwen3vl8b",
+      "required": false,
+      "candidates": [
+        "code/135_score_qwen3vl8b_vcvt_m3_explicit_files_bleu_comet_v2.py",
+        "code/133_score_qwen3vl8b_vcvt_m3_split_roots_bleu_comet_v1.py",
+        "code/131_score_qwen3vl8b_vcvt_m3_sixlangs_bleu_comet_v1.py"
+      ],
+      "purpose": "Qwen3-VL-8B VVT scoring.",
+      "paper_claims": [
+        "Qwen3-VL-8B generalization"
+      ],
+      "notes": []
+    }
+  ]
+}
